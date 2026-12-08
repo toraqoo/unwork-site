@@ -244,7 +244,7 @@ footer a:hover{color:var(--ink)}
 <div class="head rv"><p class="en">Why Unwork</p><h2>강의만 하는 사람이 아니라,<br>회사를 다 겪어 본 사람입니다.</h2></div>
 <div class="pillars">
 <div class="pl rv"><span class="no">01</span><h3>기업의 모든 자리를 겪었습니다</h3><p>20년 동안 경영 컨설팅, 글로벌 IT 기업, 국내 서비스의 해외 진출, 급성장 스타트업의 COO까지 거쳤습니다. 사장의 자리와 실무자의 자리를 모두 압니다.</p><p class="tags"><span>부즈앨런해밀턴</span><span>블리자드</span><span>프레지 APAC 총괄</span><span>라인</span><span>코인원 COO</span></p></div>
-<div class="pl rv"><span class="no">02</span><h3>미국 AI 현장과 지금도 연결되어 있습니다</h3><p>2026 아이젠하워 펠로우 한국 대표로 미국 여덟 도시에서 AI 현장의 100명 넘는 사람을 만났고, 그 관계에서 지금도 최신 답을 가져옵니다.</p><p class="tags"><span>미래탐험공동체 부대표</span><a href="https://efworld.my.salesforce-sites.com/efworld/PublicFacingSearchPage?id=005Vn00000O33Uz">펠로우 공식 프로필 ↗</a></p></div>
+<div class="pl rv"><span class="no">02</span><h3>미국 AI 현장과 지금도 연결되어 있습니다</h3><p>2026 아이젠하워 펠로우 한국 대표로 미국 아홉 도시에서 AI 현장의 100명 넘는 사람을 만났고, 그 관계에서 지금도 최신 답을 가져옵니다.</p><p class="tags"><span>미래탐험공동체 부대표</span><a href="https://efworld.my.salesforce-sites.com/efworld/PublicFacingSearchPage?id=005Vn00000O33Uz">펠로우 공식 프로필 ↗</a></p></div>
 <div class="pl rv"><span class="no">03</span><h3>나부터 언워크합니다</h3><p>아침 일정 브리핑, 사람을 기억하는 봇, 회의 녹음 요약까지 AI로 직접 만들어 매일 씁니다. 해 본 것만 권하고, 안 되는 건 안 된다고 말합니다.</p></div>
 </div>
 <div class="diff rv">
@@ -312,14 +312,12 @@ footer a:hover{color:var(--ink)}
 <form class="form rv" id="form" novalidate>
 <label for="fKind">의뢰 종류<select id="fKind"><option>강연·워크숍·세미나</option><option>파트타임 C-Level 자문</option><option>AX 컨설팅</option><option>기타</option></select></label>
 <div class="two"><label for="fOrg">회사명과 담당자<input id="fOrg" autocomplete="organization"></label><label for="fMail">회신 받을 이메일<input id="fMail" type="email" autocomplete="email"></label></div>
-<label for="fMsg">내용<textarea id="fMsg" placeholder="회사 규모와 업종, 희망 일정, 지금 가장 무거운 일"></textarea></label>
-<p class="hint" id="hint">메일 앱이 열립니다. 열리지 않으면 내용 복사 후 위 주소로 보내 주세요.</p>
+<div class="two"><label for="fSize">업종과 직원 수<input id="fSize" placeholder="예: 제조업, 직원 30명"></label><label for="fDate">희망 일정<input id="fDate" placeholder="예: 2027년 2월 중"></label></div>
+<label for="fMsg">지금 가장 무거운 일<textarea id="fMsg" placeholder="예: 견적서·보고서 작성에 매주 10시간이 들어가는데 AI를 써도 줄지 않습니다"></textarea></label>
+<label for="fTool">이미 쓰는 AI 도구와 바라는 결과<input id="fTool" placeholder="예: ChatGPT 사용 중 / 반복 업무 시간을 절반으로"></label>
+<p class="hint" id="hint">보내기를 누르면 메일 앱에 양식이 채워져 열립니다. 열리지 않으면 "내용 복사" 후 mk@unwork.kr로 보내 주세요. 영업일 기준 이틀 안에 답장드립니다.</p>
 <div class="ctas" style="margin-top:0"><a class="btn acc" id="send" href="mailto:mk@unwork.kr">메일로 보내기 →</a><button class="btn" type="button" id="copyMsg">내용 복사</button></div>
 </form>
-</div>
-<div class="letter" id="letter">
-<div><h3>언워크 레터</h3><p>덜어낸 일 하나, 남긴 일 하나. 새 글과 세미나 소식을 보내 드립니다.</p></div>
-<form id="lform" novalidate><label for="lMail" style="position:absolute;left:-9999px">이메일 주소</label><input id="lMail" type="email" placeholder="이메일 주소" autocomplete="email"><button class="btn solid" type="submit">소식 받기</button></form>
 </div>
 </div></section>
 </main>
@@ -342,18 +340,17 @@ const $=s=>document.querySelector(s);
 const MAIL='mk@unwork.kr';
 const mailto=(s,b)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(s)+(b?'&body='+encodeURIComponent(b):'');
 const v=id=>$('#'+id).value.trim();
-const body=()=>`의뢰 종류: ${v('fKind')}\n회사명과 담당자: ${v('fOrg')}\n회신 이메일: ${v('fMail')}\n\n${v('fMsg')}`;
+const body=()=>`[언워크 상담 문의]\n\n1. 의뢰 종류: ${v('fKind')}\n2. 회사명과 담당자: ${v('fOrg')}\n3. 회신 이메일: ${v('fMail')}\n4. 업종과 직원 수: ${v('fSize')}\n5. 희망 일정: ${v('fDate')}\n6. 지금 가장 무거운 일:\n${v('fMsg')}\n7. 이미 쓰는 AI 도구와 바라는 결과: ${v('fTool')}`;
 const upd=()=>{$('#send').href=mailto('[언워크 문의] '+v('fKind')+' · '+(v('fOrg')||'문의'),body())};
-['fKind','fOrg','fMail','fMsg'].forEach(id=>$('#'+id).addEventListener('input',upd));upd();
+['fKind','fOrg','fMail','fSize','fDate','fMsg','fTool'].forEach(id=>$('#'+id).addEventListener('input',upd));upd();
 document.querySelectorAll('[data-kind]').forEach(a=>a.addEventListener('click',()=>{$('#fKind').value=a.dataset.kind;upd()}));
 const hint=(t,e)=>{const h=$('#hint');h.textContent=t;h.classList.toggle('err',!!e)};
-const valid=()=>{if(!v('fOrg')){hint('회사명과 담당자를 적어 주세요.',1);return false}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('fMail'))){hint('회신 받을 이메일을 확인해 주세요.',1);return false}if(!v('fMsg')){hint('내용을 한두 줄 적어 주세요.',1);return false}return true};
+const valid=()=>{if(!v('fOrg')){hint('회사명과 담당자를 적어 주세요.',1);return false}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('fMail'))){hint('회신 받을 이메일을 확인해 주세요.',1);return false}if(!v('fMsg')){hint('지금 가장 무거운 일을 한두 줄 적어 주세요.',1);return false}return true};
 $('#send').addEventListener('click',e=>{if(!valid()){e.preventDefault();return}hint('메일 앱을 열었습니다. 열리지 않으면 내용 복사 후 '+MAIL+'로 보내 주세요.')});
 $('#form').addEventListener('submit',e=>e.preventDefault());
 const copy=(t,btn,ok)=>{const o=btn.textContent;try{navigator.clipboard.writeText(t).then(()=>{btn.textContent=ok;setTimeout(()=>btn.textContent=o,2000)},()=>{btn.textContent='복사가 막혔습니다'})}catch(err){btn.textContent='복사가 막혔습니다'}};
 $('#copyMail').addEventListener('click',e=>copy(MAIL,e.currentTarget,'복사했습니다'));
 $('#copyMsg').addEventListener('click',e=>{if(!valid())return;copy(body(),e.currentTarget,'복사했습니다')});
-$('#lform').addEventListener('submit',e=>{e.preventDefault();const m=$('#lMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('#lMail').focus();return}location.href=mailto('[언워크 레터] 구독 신청','구독 이메일: '+m)});
 const links=[...document.querySelectorAll('#anchors a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const onScroll=()=>{const y=scrollY+150;let k=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
