@@ -1,0 +1,16 @@
+.lecture-hero{background:var(--mint);padding:64px 0 72px;border:0}
+.lecture-hero h1{font-size:clamp(34px,4.5vw,64px);margin-top:14px}
+.crumb{font-size:14px;margin-bottom:24px}
+.lecture-hero .sub{max-width:720px;margin-top:20px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-size:15px}
+.topics,.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.topic,.spec>div{border-top:2px solid var(--ink);padding-top:22px}
+.topic{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.topic h3,.spec h3{font-size:26px}
+.topic ul{padding:0;margin:0;list-style:none;width:100%}
+.topic li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.topic .btn{margin-top:auto}
+.spec h3{margin:10px 0}
+.spec p,.spec ol{color:var(--ink3)}
+@media(max-width:900px){.topics,.spec{grid-template-columns:1fr;gap:24px}.lecture-hero{padding:44px 0 52px}}
+
