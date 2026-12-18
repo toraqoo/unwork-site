@@ -3,7 +3,7 @@
 const form=document.querySelector('#form'); if(!form)return;
 const endpoint='https://unwork-inquiry-production.up.railway.app/inquiry';
 const params=new URLSearchParams(location.search);
-const normalize=s=>({naver:'naver','blog.naver.com':'naver',mkk:'mkk','mkk.im':'mkk',linkedin:'linkedin','linkedin.com':'linkedin',unwork:'unwork'}[String(s||'').toLowerCase()]||'');
+const normalize=s=>({naver_blog:'naver',mkkim:'mkk',unwork_kr:'unwork',naver:'naver','blog.naver.com':'naver',mkk:'mkk','mkk.im':'mkk',linkedin:'linkedin','linkedin.com':'linkedin',unwork:'unwork'}[String(s||'').toLowerCase()]||'');
 let ref='';try{ref=new URL(document.referrer).hostname.replace('www.','')}catch{}
 const referred=ref==='blog.naver.com'?'naver':ref==='mkk.im'?'mkk':ref==='linkedin.com'?'linkedin':'';
 const tagged=normalize(params.get('utm_source'));
