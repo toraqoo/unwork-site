@@ -150,14 +150,14 @@
 <div><span>주소 복사</span><button type="button" id="copyMail">mk@unwork.kr · 복사</button></div>
 </div>
 </div>
-<form class="form rv" id="form" novalidate>
-<label for="fKind">의뢰 종류<select id="fKind"><option>강연·워크숍·세미나</option><option>파트타임 경영 자문</option><option>AX 컨설팅</option><option>기타</option></select></label>
-<div class="two"><label for="fOrg">회사명과 담당자<input id="fOrg" autocomplete="organization"></label><label for="fMail">회신 받을 이메일<input id="fMail" type="email" autocomplete="email"></label></div>
-<div class="two"><label for="fSize">업종과 직원 수<input id="fSize" placeholder="예: 제조업, 직원 30명"></label><label for="fDate">희망 일정<input id="fDate" placeholder="예: 2027년 2월 중"></label></div>
-<label for="fMsg">지금 가장 무거운 일<textarea id="fMsg" placeholder="예: 견적서·보고서 작성에 매주 10시간이 들어가는데 AI를 써도 줄지 않습니다"></textarea></label>
-<label for="fTool">이미 쓰는 AI 도구와 바라는 결과<input id="fTool" placeholder="예: ChatGPT 사용 중 / 반복 업무 시간을 절반으로"></label>
-<p class="hint" id="hint">보내기를 누르면 메일 앱에 양식이 채워져 열립니다. 열리지 않으면 "내용 복사" 후 mk@unwork.kr로 보내 주세요. 영업일 기준 이틀 안에 답장드립니다.</p>
-<div class="ctas" style="margin-top:0"><a class="btn acc" id="send" href="mailto:mk@unwork.kr">메일로 보내기 →</a><button class="btn" type="button" id="copyMsg">내용 복사</button></div>
+<form class="form rv" id="form">
+<label for="fKind">문의 종류<select id="fKind"><option>기타</option><option>강연·워크숍·세미나</option><option>AX 컨설팅</option><option>파트타임 경영 자문</option></select></label>
+<label for="fMail">회신 받을 이메일<input id="fMail" type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com"></label>
+<label for="fMsg">문의 내용<textarea id="fMsg" required maxlength="3000" placeholder="예) 3월에 대표 30명 대상 강연을 검토 중입니다."></textarea></label>
+<input id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<label style="font-size:13px;line-height:1.6"><input id="consent" type="checkbox" required> 이메일과 문의 내용을 문의 처리 및 후속 연락을 위해 수집·이용하는 데 동의합니다. 보유 기간은 최대 1년이며, 동의하지 않으면 양식 접수가 제한됩니다.</label>
+<p class="hint" id="hint" role="status">영업일 기준 이틀 안에 회신드립니다.</p>
+<div class="ctas" style="margin-top:0"><button class="btn acc" type="submit" id="send">문의 보내기 →</button></div>
 </form>
 </div>
 </div></section>
@@ -177,21 +177,6 @@
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const MAIL='mk@unwork.kr';
-const mailto=(s,b)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(s)+(b?'&body='+encodeURIComponent(b):'');
-const v=id=>$('#'+id).value.trim();
-const body=()=>`[언워크 상담 문의]\n\n1. 의뢰 종류: ${v('fKind')}\n2. 회사명과 담당자: ${v('fOrg')}\n3. 회신 이메일: ${v('fMail')}\n4. 업종과 직원 수: ${v('fSize')}\n5. 희망 일정: ${v('fDate')}\n6. 지금 가장 무거운 일:\n${v('fMsg')}\n7. 이미 쓰는 AI 도구와 바라는 결과: ${v('fTool')}`;
-const upd=()=>{$('#send').href=mailto('[언워크 문의] '+v('fKind')+' · '+(v('fOrg')||'문의'),body())};
-['fKind','fOrg','fMail','fSize','fDate','fMsg','fTool'].forEach(id=>$('#'+id).addEventListener('input',upd));upd();
-document.querySelectorAll('[data-kind]').forEach(a=>a.addEventListener('click',()=>{$('#fKind').value=a.dataset.kind;upd()}));
-const hint=(t,e)=>{const h=$('#hint');h.textContent=t;h.classList.toggle('err',!!e)};
-const valid=()=>{if(!v('fOrg')){hint('회사명과 담당자를 적어 주세요.',1);return false}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('fMail'))){hint('회신 받을 이메일을 확인해 주세요.',1);return false}if(!v('fMsg')){hint('지금 가장 무거운 일을 한두 줄 적어 주세요.',1);return false}return true};
-$('#send').addEventListener('click',e=>{if(!valid()){e.preventDefault();return}hint('메일 앱을 열었습니다. 열리지 않으면 내용 복사 후 '+MAIL+'로 보내 주세요.')});
-$('#form').addEventListener('submit',e=>e.preventDefault());
-const copy=(t,btn,ok)=>{const o=btn.textContent;try{navigator.clipboard.writeText(t).then(()=>{btn.textContent=ok;setTimeout(()=>btn.textContent=o,2000)},()=>{btn.textContent='복사가 막혔습니다'})}catch(err){btn.textContent='복사가 막혔습니다'}};
-$('#copyMail').addEventListener('click',e=>copy(MAIL,e.currentTarget,'복사했습니다'));
-$('#copyMsg').addEventListener('click',e=>{if(!valid())return;copy(body(),e.currentTarget,'복사했습니다')});
 // Only in-page links participate in scroll tracking; page URLs are not CSS selectors.
 const links=[...document.querySelectorAll('#anchors a[href^="#"]')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
 const onScroll=()=>{const y=scrollY+150;let k=0;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
@@ -200,6 +185,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 }
 </script>
+<script src="/assets/inquiry.js" defer></script>
 </body>
 </html>
 
