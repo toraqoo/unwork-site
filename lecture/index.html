@@ -119,14 +119,14 @@
 <div><span>더 보기</span><a href="https://mkk.im">mkk.im 블로그 ↗</a></div>
 </div>
 </div>
-<form class="form rv" id="form" novalidate>
-<label for="fKind">의뢰 종류<select id="fKind"><option>강연·워크숍·세미나</option><option>파트타임 경영 자문</option><option>AX 컨설팅</option><option>기타</option></select></label>
-<label for="fTopic">관심 주제<select id="fTopic"><option value="">아직 정하지 않음</option><option>AI 아이들링 기조강연</option><option>사장님을 위한 AI 공회전 끄기 90분</option><option>우리 팀이 덜어낼 일 찾기 워크숍</option><option>미국 AI 현장에서 본 AX</option></select></label>
-<div class="two"><label for="fOrg">회사명과 담당자<input id="fOrg" autocomplete="organization"></label><label for="fMail">회신 받을 이메일<input id="fMail" type="email" autocomplete="email"></label></div>
-<div class="two"><label for="fDate">희망 일정<input id="fDate" placeholder="예: 2027년 2월 중"></label><label for="fPpl">예상 인원<input id="fPpl" placeholder="예: 임원 15명"></label></div>
-<label for="fMsg">내용<textarea id="fMsg" placeholder="회사 규모와 업종, 지금 가장 무거운 일"></textarea></label>
-<p class="hint" id="hint">메일 앱이 열립니다. 열리지 않으면 내용 복사 후 위 주소로 보내 주세요.</p>
-<div class="ctas" style="margin-top:0"><a class="btn acc" id="send" href="mailto:mk@unwork.kr">메일로 보내기 →</a><button class="btn" type="button" id="copyMsg">내용 복사</button></div>
+<form class="form rv" id="form">
+<input type="hidden" id="fKind" value="강연·워크숍·세미나">
+<label for="fMail">회신 받을 이메일<input id="fMail" type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com"></label>
+<label for="fMsg">문의 내용<textarea id="fMsg" required maxlength="3000" placeholder="예) 3월에 대표 30명 대상 강연을 검토 중입니다."></textarea></label>
+<input id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<label style="font-size:13px;line-height:1.6"><input id="consent" type="checkbox" required> 이메일과 문의 내용을 문의 처리 및 후속 연락을 위해 수집·이용하는 데 동의합니다. 보유 기간은 최대 1년이며, 동의하지 않으면 양식 접수가 제한됩니다.</label>
+<p class="hint" id="hint" role="status">영업일 기준 이틀 안에 회신드립니다.</p>
+<div class="ctas" style="margin-top:0"><button class="btn acc" type="submit" id="send">문의 보내기 →</button></div>
 </form>
 </div>
 </div></section>
@@ -146,25 +146,11 @@
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const MAIL='mk@unwork.kr';
-const mailto=(s,b)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(s)+(b?'&body='+encodeURIComponent(b):'');
-const v=id=>$('#'+id).value.trim();
-const body=()=>`[언워크 강연 문의]\n\n1. 의뢰 종류: ${v('fKind')}\n2. 관심 주제: ${v('fTopic')||'미정'}\n3. 회사·기관과 담당자: ${v('fOrg')}\n4. 회신 이메일: ${v('fMail')}\n5. 희망 일정: ${v('fDate')}\n6. 예상 인원과 대상: ${v('fPpl')}\n7. 지금 가장 무거운 고민:\n${v('fMsg')}`;
-const upd=()=>{$('#send').href=mailto('[언워크 강연 문의] '+(v('fTopic')||v('fKind'))+' · '+(v('fOrg')||'문의'),body())};
-['fKind','fTopic','fOrg','fMail','fDate','fPpl','fMsg'].forEach(id=>$('#'+id).addEventListener('input',upd));upd();
-document.querySelectorAll('[data-kind]').forEach(a=>a.addEventListener('click',()=>{$('#fKind').value=a.dataset.kind;if(a.dataset.topic)$('#fTopic').value=a.dataset.topic;upd()}));
-const hint=(t,e)=>{const h=$('#hint');h.textContent=t;h.classList.toggle('err',!!e)};
-const valid=()=>{if(!v('fOrg')){hint('회사명과 담당자를 적어 주세요.',1);return false}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('fMail'))){hint('회신 받을 이메일을 확인해 주세요.',1);return false}if(!v('fMsg')){hint('내용을 한두 줄 적어 주세요.',1);return false}return true};
-$('#send').addEventListener('click',e=>{if(!valid()){e.preventDefault();return}hint('메일 앱을 열었습니다. 열리지 않으면 내용 복사 후 '+MAIL+'로 보내 주세요.')});
-$('#form').addEventListener('submit',e=>e.preventDefault());
-const copy=(t,btn,ok)=>{const o=btn.textContent;try{navigator.clipboard.writeText(t).then(()=>{btn.textContent=ok;setTimeout(()=>btn.textContent=o,2000)},()=>{btn.textContent='복사가 막혔습니다'})}catch(err){btn.textContent='복사가 막혔습니다'}};
-$('#copyMail').addEventListener('click',e=>copy(MAIL,e.currentTarget,'복사했습니다'));
-$('#copyMsg').addEventListener('click',e=>{if(!valid())return;copy(body(),e.currentTarget,'복사했습니다')});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 }
 </script>
+<script src="/assets/inquiry.js" defer></script>
 </body>
 </html>
 
