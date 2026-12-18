@@ -40,12 +40,12 @@ http.createServer(async(req,res)=>{
   const prior=await notion('databases/'+database+'/query',{filter:{property:'접수 ID',rich_text:{equals:id}},page_size:1});
   if(prior.results.length)return send(res,200,{ok:true});
   const subject='[언워크] '+kind+' 문의 회신';
-  const reply='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent(subject);
+  const reply='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)+'&su='+encodeURIComponent(subject);
   await notion('pages',{parent:{database_id:database},properties:{
    '문의명':{title:[{text:{content:kind+' · '+email}}]},'접수일':{date:{start:new Date().toISOString()}},
    '이메일':{email},'종류':{select:{name:kind}},'상태':{select:{name:'신규'}},
    '유입 채널':{select:{name:channels[source]||'미확인'}},'콘텐츠':rich(content),
-   '문의 직전 채널':rich(last||'미확인'),'문의 내용':rich(message),'접수 ID':rich(id)
+   '문의 직전 채널':rich(last||'미확인'),'문의 내용':rich(message),'접수 ID':rich(id),'회신 링크':{url:reply}
   },children:[{object:'block',type:'paragraph',paragraph:{rich_text:[{type:'text',text:{content:'이메일 회신',link:{url:reply}}}]}}]});
   return send(res,201,{ok:true});
  }catch(e){console.error('inquiry_failed',e.message?.startsWith('notion_')?e.message:'request_error');return send(res,503,{error:'unavailable'})}
