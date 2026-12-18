@@ -20,7 +20,7 @@ http.createServer(async(req,res)=>{
  if(origin&&origins.has(origin)){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type')}
  const path=new URL(req.url,'http://localhost').pathname;
  if(path==='/health'&&req.method==='GET'){
-  try{if(!token||!database)throw Error();await notion('databases/'+database,null,'GET');return send(res,200,{ok:true})}catch{return send(res,503,{ok:false})}
+  try{if(!token||!database)throw Error();await notion('databases/'+database,null,'GET');return send(res,200,{ok:true})}catch(e){console.error('notion_readiness',e.message?.startsWith('notion_')?e.message:'configuration_error');return send(res,503,{ok:false})}
  }
  if(path!=='/inquiry')return send(res,404,{error:'not_found'});
  if(!origin||!origins.has(origin))return send(res,403,{error:'origin'});
