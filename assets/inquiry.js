@@ -13,6 +13,8 @@ try{
  if(prior){state={source:prior.source,content:prior.content,last:tagged||referred||prior.last}}
  sessionStorage.setItem('unwork_attribution',JSON.stringify(state));
 }catch{}
+const copyMail=document.querySelector('#copyMail');
+if(copyMail)copyMail.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mk@unwork.kr');copyMail.textContent='복사했습니다'}catch{copyMail.textContent='복사할 수 없습니다'}});
 const kind=form.querySelector('#fKind'),email=form.querySelector('#fMail'),message=form.querySelector('#fMsg'),hint=form.querySelector('#hint'),button=form.querySelector('#send');
 let topic='',requestId=crypto.randomUUID();
 const map={'강연·워크숍·세미나':'강연·워크숍','파트타임 경영 자문':'경영 자문','AX 컨설팅':'AX 컨설팅','기타':'기타'};
